@@ -1,66 +1,76 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const navMenu = document.querySelector('#primary-navigation');
-const header = document.querySelector('header');
+const header = document.querySelector('.site-header');
+const themeOptions = document.querySelectorAll('[data-theme-option]');
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme, persist = false) {
+  const isDark = theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+
+  themeOptions.forEach((option) => {
+    option.setAttribute('aria-pressed', String(option.dataset.themeOption === (isDark ? 'dark' : 'light')));
+  });
+  if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#101518' : '#f5f4ef');
+
+  if (persist) {
+    try {
+      localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+    } catch {
+      // The selected theme still applies for the current page if storage is unavailable.
+    }
+  }
+}
+
+applyTheme(document.documentElement.dataset.theme || 'light');
+
+themeOptions.forEach((option) => {
+  option.addEventListener('click', () => applyTheme(option.dataset.themeOption, true));
+});
+
+try {
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  systemTheme.addEventListener('change', (event) => {
+    if (!localStorage.getItem('portfolio-theme')) applyTheme(event.matches ? 'dark' : 'light');
+  });
+} catch {
+  // Older browsers can still use the theme toggle.
+}
 
 function setMenuOpen(isOpen) {
-    if (!menuToggle || !navMenu) return;
-    navMenu.classList.toggle('show', isOpen);
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar men\u00fa' : 'Abrir men\u00fa');
+  if (!menuToggle || !navMenu) return;
+  navMenu.classList.toggle('show', isOpen);
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
 }
 
 if (menuToggle && navMenu) {
-    menuToggle.addEventListener('click', () => {
-        setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  navMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setMenuOpen(false);
     });
+  });
 
-    navMenu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', (event) => {
-            const target = document.querySelector(link.getAttribute('href'));
-            if (target) {
-                event.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-            setMenuOpen(false);
-        });
-    });
+  document.addEventListener('click', (event) => {
+    if (header && !header.contains(event.target)) setMenuOpen(false);
+  });
 
-    document.addEventListener('click', (event) => {
-        if (!header.contains(event.target)) setMenuOpen(false);
-    });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-            setMenuOpen(false);
-            menuToggle.focus();
-        }
-    });
-
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 768) setMenuOpen(false);
-    });
-}
-
-const formulario = document.getElementById('formulario-contacto');
-if (formulario) {
-    formulario.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const nombre = document.getElementById('nombre').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const mensaje = document.getElementById('mensaje').value.trim();
-        const numeroWhatsApp = '573024498608';
-        const textoWhatsApp = 'Hola, soy ' + nombre + '. Mi correo es ' + email + '.\n\n' + mensaje;
-        const enlaceWhatsApp = 'https://wa.me/' + numeroWhatsApp + '?text=' + encodeURIComponent(textoWhatsApp);
-        const estado = document.getElementById('form-feedback');
-
-        window.open(enlaceWhatsApp, '_blank', 'noopener,noreferrer');
-        estado.textContent = 'WhatsApp se abrirá con tu mensaje preparado. Revisa el texto y pulsa Enviar.';
-
-        const enlaceAlternativo = document.createElement('a');
-        enlaceAlternativo.href = enlaceWhatsApp;
-        enlaceAlternativo.target = '_blank';
-        enlaceAlternativo.rel = 'noopener noreferrer';
-        enlaceAlternativo.textContent = 'Si no se abrió, continúa por WhatsApp.';
-        estado.append(' ', enlaceAlternativo);
-    });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 680) setMenuOpen(false);
+  });
 }

@@ -1,103 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pablo Rodríguez Gil | Portafolio</title>
-    <link rel="stylesheet" href="pagina.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Portafolio de Pablo Rodríguez Gil, desarrollador de software en Medellín. Desarrollo web, APIs REST y automatización con Python.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pablo Rodríguez Gil — Desarrollador de software">
+  <meta property="og:description" content="Desarrollo web, backend y automatización para resolver problemas reales.">
+  <title>Pablo Rodríguez Gil — Desarrollador de software</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pagina.css">
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <button class="menu-toggle" type="button" aria-label="Abrir men&#250;" aria-expanded="false" aria-controls="primary-navigation">
-                <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
-            </button>
-            <nav aria-label="Navegaci&oacute;n principal">
-                <ul id="primary-navigation">
-                    <li><a href="#inicio">inicio</a></li>
-                    <li><a href="#sobre-mi">Sobre M&iacute;</a></li>
-                    <li><a href="#proyectos">Proyectos</a></li>
-                    <li><a href="#habilidades">Habilidades</a></li>
-                    <li><a href="#contacto">Contactame</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    
-    <main class="container">
-        <section id="inicio">
-            <h1>Hola, soy Pablo Rodríguez Gil.</h1>
-            <p>Desarrollador de Software Junior
-Python · APIs REST · Microservicios · Automatización · IA aplicada</p>
-        </section>
-
-        <section id="sobre-mi">
-            <h2>Sobre Mí</h2>
-            <div class="contenido">
-                <img src="img/foto.jpeg" alt="Foto de perfil de Pablo Rodríguez Gil" class="foto-perfil">
-                <p>Soy tecnólogo en Análisis y Desarrollo de Software. He creado aplicaciones, automatizado procesos e integrado APIs REST. Trabajo con Python, Laravel, React, SQL, MongoDB y Git; también he participado en análisis, pruebas y mejora de soluciones con equipos ágiles. Tengo conocimientos básicos de AWS y me interesa crecer en desarrollo backend e inteligencia artificial generativa.</p>
-            </div>
-        </section>
-
-        <section id="proyectos">
-            <h2>Proyectos:</h2>
-            <div class="proyecto">
-                <h3>Rapimecánica</h3>
-                <p>Sitio web para Rapimecánica, publicado en línea. Un proyecto donde aplico mis conocimientos de desarrollo web.</p>
-                <a class="my-button" href="https://rapimecanica.pablorodriguezgil7.workers.dev/" target="_blank" rel="noopener noreferrer">Ver proyecto</a>
-            </div>
-            <div class="proyecto">
-                <h3>GoClean</h3>
-                <p>Plataforma para solicitar servicios de aseo y conectar con socios trabajadores.</p>
-                <a class="my-button" href="https://github.com/tonguiino/GoClean" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
-              </div>
-              <div class="proyecto">
-                <h3>GoClean Back</h3>
-                <p>Backend de GoClean con registro e inicio de sesión, integrado con el frontend de la plataforma.</p>
-                <a class="my-button" href="https://github.com/tonguiino/GoClean_back" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
-              </div>
-        </section>
-
-        <section id="habilidades">
-            <h2>Habilidades</h2>
-            <div class="icon-row">
-                <img src="img/python.png" alt="Python">
-                <img src="img/node.png" alt="Node.js">
-                <img src="img/sql.png" alt="SQL">
-            </div>
-        </section>
-
-        <section id="contacto">
-            <h2>Contáctame</h2>
-            <p class="contact-hint">Completa el formulario y se abrirá WhatsApp con tu mensaje listo para enviar.</p>
-            <form id="formulario-contacto">
-                <div class="form-group">
-                    <input type="text" id="nombre" name="nombre" placeholder=" " required>
-                    <label for="nombre">Nombre:</label>
-                </div>
-                <div class="form-group">
-                    <input type="email" id="email" name="email" placeholder=" " required>
-                    <label for="email">Email:</label>
-                </div>
-                <div class="form-group">
-                    <textarea id="mensaje" name="mensaje" rows="5" placeholder=" " required></textarea>
-                    <label for="mensaje">Mensaje:</label>
-                </div>
-                <button type="submit" class="btn-submit">Enviar por WhatsApp <span aria-hidden="true">↗</span></button>
-                <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
-            </form>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2025 Pablo Rodríguez Gil. Todos los derechos reservados.</p>
-        <ul class="social-links">
-            <li><a href="https://github.com/pablogil25" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/pablo-rodriguez-gil-692468261/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Pablo Rodríguez Gil, inicio"><span class="brand-mark">PR</span><span>Pablo Rodríguez Gil</span></a>
+      <div class="theme-switch" role="group" aria-label="Tema de color">
+        <button type="button" class="theme-option" data-theme-option="light" aria-pressed="false"><span aria-hidden="true">☼</span><span>Claro</span></button>
+        <button type="button" class="theme-option" data-theme-option="dark" aria-pressed="false"><span aria-hidden="true">☾</span><span>Oscuro</span></button>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
+      <nav aria-label="Navegación principal">
+        <ul id="primary-navigation">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#trayectoria">Trayectoria</a></li>
+          <li><a class="nav-contact" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a></li>
         </ul>
-    </footer>
+      </nav>
+    </div>
+  </header>
 
-    <script src="pagina.js" defer></script>
+  <main id="contenido">
+    <section class="hero wrap" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> DESARROLLADOR DE SOFTWARE · MEDELLÍN, COLOMBIA</p>
+        <h1 id="hero-title">Software claro para <span>problemas reales.</span></h1>
+        <p class="hero-lede">Soy Pablo. Construyo experiencias web, conecto servicios con APIs y automatizo procesos con Python. Me gusta entender el problema antes de escribir la primera línea.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#proyectos">Explorar proyectos <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="public/documents/Pablo-Rodriguez-Gil-CV.pdf" target="_blank" rel="noopener">Ver hoja de vida <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta"><span>Disponible para oportunidades</span><span>Español nativo · Inglés en formación</span></div>
+      </div>
+      <div class="hero-portrait">
+        <div class="portrait-frame"><img src="img/foto.jpeg" alt="Pablo Rodríguez Gil, desarrollador de software" fetchpriority="high"></div>
+        <div class="portrait-note"><span class="note-star" aria-hidden="true">✳</span><span>De la idea<br>al producto.</span></div>
+        <span class="portrait-index">PR / 2026</span>
+      </div>
+      <a class="scroll-cue" href="#servicios"><span></span> DESLIZA PARA CONOCER MI TRABAJO</a>
+    </section>
+
+    <section class="services section-pad" id="servicios" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">01 — EN QUÉ PUEDO AYUDAR</p><h2 id="services-title">De la necesidad<br>al siguiente paso.</h2></div><p class="heading-aside">Colaboro con equipos y emprendimientos para convertir tareas, ideas y procesos en herramientas útiles.</p></div>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-number">01</span><div class="service-icon" aria-hidden="true">↗</div><h3>Desarrollo web</h3><p>Sitios y aplicaciones adaptables, pensados para que las personas encuentren rápido lo que necesitan.</p><div class="service-tags"><span>React</span><span>JavaScript</span><span>SCSS</span></div></article>
+          <article class="service-card"><span class="service-number">02</span><div class="service-icon service-icon-alt" aria-hidden="true">⌘</div><h3>Backend e integraciones</h3><p>APIs y lógica de servidor que conectan servicios, datos y experiencias de producto.</p><div class="service-tags"><span>Python</span><span>Laravel</span><span>REST APIs</span></div></article>
+          <article class="service-card"><span class="service-number">03</span><div class="service-icon service-icon-green" aria-hidden="true">⟲</div><h3>Automatización</h3><p>Flujos de trabajo y tareas de datos que pueden resolverse con menos pasos manuales.</p><div class="service-tags"><span>Python</span><span>SQL</span><span>Excel</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects section-pad" id="proyectos" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">02 — TRABAJO SELECCIONADO</p><h2 id="projects-title">Hecho para usarse,<br>listo para explorarse.</h2></div><p class="heading-aside">Cada proyecto es una oportunidad para entender un contexto, tomar decisiones y construir algo que funcione.</p></div>
+        <article class="project-card project-featured">
+          <div class="project-art art-rapi">
+            <div class="device-laptop" aria-label="Vista de escritorio de RapiMecánica"><div class="laptop-screen"><iframe src="https://rapimecanica.com/" title="Vista de escritorio del sitio RapiMecánica" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe></div></div>
+            <div class="device-phone" aria-label="Vista móvil de RapiMecánica"><div class="phone-screen"><iframe src="https://rapimecanica.com/" title="Vista móvil del sitio RapiMecánica" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe></div><span class="phone-speaker"></span></div>
+            <span class="art-label">VISTA REAL · ESCRITORIO + MÓVIL</span>
+          </div>
+          <div class="project-info"><div class="project-topline"><span class="project-type">PLATAFORMA WEB · FREELANCE</span><span class="project-year">2026 — ACTUALIDAD</span></div><h3>RapiMecánica</h3><p>Plataforma para solicitar mecánica de motos a domicilio en Medellín. Participé en el levantamiento de requerimientos, el desarrollo de la interfaz y la publicación del sitio.</p><div class="project-stack"><span>React</span><span>JavaScript</span><span>SCSS</span><span>WhatsApp</span><span>Cloudflare</span></div><div class="project-links"><a href="https://rapimecanica.com/" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a></div></div>
+        </article>
+        <div class="project-secondary-grid">
+          <article class="project-card project-compact">
+            <div class="project-art art-goclean">
+              <img class="goclean-showcase" src="public/images/projects/goclean-showcase.png" alt="Vista recreada de la portada de GoClean en computador y celular" loading="lazy">
+            </div>
+            <div class="project-info"><div class="project-topline"><span class="project-type">PRODUCTO DIGITAL</span><span class="project-year">FRONTEND + BACKEND</span></div><h3>GoClean</h3><p>Plataforma para solicitar servicios de aseo y conectar clientes con socios trabajadores. La portada presenta el servicio, los pasos para reservar y respuestas a preguntas frecuentes.</p><div class="project-stack"><span>React</span><span>Vite</span><span>Bootstrap</span><span>SCSS</span><span>Axios</span></div><div class="project-links"><a href="https://github.com/tonguiino/GoClean" target="_blank" rel="noopener noreferrer">Frontend <span aria-hidden="true">↗</span></a><a href="https://github.com/tonguiino/GoClean_back" target="_blank" rel="noopener noreferrer">Backend <span aria-hidden="true">↗</span></a></div></div>
+          </article>
+          <aside class="project-note"><span class="note-symbol" aria-hidden="true">✳</span><p>Los mejores proyectos empiezan con una buena pregunta.</p><a href="#contacto">Cuéntame tu idea <span aria-hidden="true">↗</span></a></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience section-pad" id="trayectoria" aria-labelledby="experience-title">
+      <div class="wrap experience-layout">
+        <div class="experience-intro"><p class="eyebrow">03 — EXPERIENCIA APLICADA</p><h2 id="experience-title">Aprender,<br>construir,<br>mejorar.</h2><p>Experiencia en producto, automatización y operaciones dentro de contextos reales.</p><a class="text-link" href="public/documents/Pablo-Rodriguez-Gil-CV.pdf" target="_blank" rel="noopener">Trayectoria completa en mi CV <span aria-hidden="true">↗</span></a></div>
+        <div class="timeline">
+          <article class="timeline-item"><span class="timeline-date">MAY 2026 — ACTUALIDAD</span><span class="timeline-marker" aria-hidden="true"></span><div><h3>Desarrollador Full Stack <span>· Proyecto freelance</span></h3><p>Desarrollo de RapiMecánica: definición de requerimientos, interfaz en React y JavaScript, formularios de contacto e integración con WhatsApp, control de versiones y despliegue.</p><div class="timeline-tags"><span>React</span><span>SCSS</span><span>Cloudflare</span></div></div></article>
+          <article class="timeline-item"><span class="timeline-date">ABR 2025 — OCT 2025</span><span class="timeline-marker" aria-hidden="true"></span><div><h3>Practicante de gestión <span>· Bancolombia</span></h3><p>Automatización de procesos con Python, análisis de datos con Excel y SQL, colaboración ágil con Azure DevOps e integración y pruebas de APIs REST y herramientas con modelos LLM.</p><div class="timeline-tags"><span>Python</span><span>SQL</span><span>Azure DevOps</span><span>APIs REST</span></div></div></article>
+          <article class="timeline-item"><span class="timeline-date">OCT 2025 — NOV 2025</span><span class="timeline-marker" aria-hidden="true"></span><div><h3>Auxiliar temporal <span>· Bancolombia</span></h3><p>Supervisión de aplicaciones y sistemas para apoyar la continuidad y estabilidad operativa del área de seguridad.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolkit section-pad" id="herramientas" aria-labelledby="toolkit-title">
+      <div class="wrap"><div class="section-heading"><div><p class="eyebrow">04 — HERRAMIENTAS CON PROPÓSITO</p><h2 id="toolkit-title">Un stack para<br>resolver problemas.</h2></div><p class="heading-aside">Tecnologías que he usado en proyectos, prácticas y formación. Elijo la herramienta según el contexto.</p></div>
+        <div class="toolkit-grid"><article><span class="toolkit-index">A</span><h3>Interfaces</h3><p>Construcción de experiencias web.</p><div class="tool-pills"><span>React</span><span>JavaScript</span><span>HTML</span><span>SCSS / SASS</span></div></article><article><span class="toolkit-index">B</span><h3>Backend & APIs</h3><p>Lógica de servidor e integración.</p><div class="tool-pills"><span>Python</span><span>Laravel</span><span>PHP</span><span>REST APIs</span><span>Django básico</span></div></article><article><span class="toolkit-index">C</span><h3>Datos</h3><p>Consulta y organización de información.</p><div class="tool-pills"><span>SQL</span><span>MongoDB</span><span>Excel</span></div></article><article><span class="toolkit-index">D</span><h3>Colaboración</h3><p>Herramientas para construir en equipo.</p><div class="tool-pills"><span>Git</span><span>GitHub</span><span>Azure DevOps</span><span>Postman</span><span>Metodologías ágiles</span></div></article></div>
+        <div class="education-line"><span>FORMACIÓN</span><p><strong>Tecnólogo en Análisis y Desarrollo de Software</strong> · SENA, 2023–2025</p><a href="public/documents/Pablo-Rodriguez-Gil-CV.pdf" target="_blank" rel="noopener">Ver estudios <span aria-hidden="true">↗</span></a></div>
+        <section class="english-panel" aria-labelledby="english-title">
+          <div class="english-heading"><div><p class="eyebrow">INGLÉS · PLAN DE ESTUDIO</p><h3 id="english-title">Avance por niveles hasta C1.</h3></div><p>Voy completando cada etapa y añadiré aquí el certificado cuando esté emitido.</p></div>
+          <div class="english-current">
+            <div class="english-current-copy"><span class="english-level-badge">A1</span><div><span class="english-status">EN CURSO</span><h4>Certificación de inglés</h4><p>Progreso actual del curso</p></div></div>
+            <div class="english-progress"><div class="english-progress-label"><span>Avance</span><strong>90%</strong></div><div class="progress-track" role="progressbar" aria-label="Avance del nivel A1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"><span></span></div></div>
+            <div class="certificate-slot"><span class="certificate-icon" aria-hidden="true">PDF</span><div><strong>Certificado A1</strong><span>Pendiente de emisión al terminar el curso.</span></div><span class="certificate-state">PENDIENTE</span></div>
+          </div>
+          <div class="english-levels" aria-label="Ruta de niveles de inglés">
+            <article class="english-level is-current"><span class="level-code">A1</span><span class="level-state">En curso · 90%</span></article>
+            <article class="english-level"><span class="level-code">A2</span><span class="level-state">Siguiente</span></article>
+            <article class="english-level"><span class="level-code">B1</span><span class="level-state">Por cursar</span></article>
+            <article class="english-level"><span class="level-code">B2</span><span class="level-state">Por cursar</span></article>
+            <article class="english-level is-goal"><span class="level-code">C1</span><span class="level-state">Meta</span></article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="contact section-pad" id="contacto" aria-labelledby="contact-title"><div class="wrap contact-wrap"><div><p class="eyebrow">05 — EL SIGUIENTE PASO</p><h2 id="contact-title">¿Tienes algo<br>en mente?</h2><p class="contact-lede">Si buscas apoyo para una web, una integración o una automatización, conversemos. También estoy abierto a oportunidades en equipos de tecnología.</p><a class="button button-lime" href="mailto:pablogil25@hotmail.com">Escríbeme un correo <span aria-hidden="true">↗</span></a></div><div class="contact-side"><span class="contact-star" aria-hidden="true">✳</span><p>Prefiero una buena conversación a un formulario largo.</p><a href="https://wa.me/573024498608" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a><a href="mailto:pablogil25@hotmail.com">pablogil25@hotmail.com <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#inicio"><span class="brand-mark">PR</span><span>Pablo Rodríguez Gil</span></a><p>Hecho en Medellín, Colombia <span aria-hidden="true">✳</span> 2026</p><div class="footer-links"><a href="https://github.com/pablogil25" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/pablo-rodriguez-gil-692468261/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></footer>
+  <script src="pagina.js" defer></script>
 </body>
 </html>
