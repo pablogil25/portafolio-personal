@@ -74,3 +74,27 @@ if (menuToggle && navMenu) {
     if (window.innerWidth > 680) setMenuOpen(false);
   });
 }
+
+// Revela el contenido al entrar en pantalla, sin ocultarlo si falta soporte o hay movimiento reducido.
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if ('IntersectionObserver' in window && !prefersReducedMotion) {
+  const revealTargets = document.querySelectorAll(
+    '.hero-copy, .hero-portrait, .section-heading, .service-card, .project-art, .project-info, .project-note, .experience-intro, .timeline-item, .toolkit-grid article, .education-line, .english-panel, .contact-wrap > div',
+  );
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+  revealTargets.forEach((target, index) => {
+    target.dataset.reveal = '';
+    target.style.setProperty('--reveal-delay', `${(index % 3) * 75}ms`);
+    target.addEventListener('focusin', () => target.classList.add('is-visible'), { once: true });
+    revealObserver.observe(target);
+  });
+}
